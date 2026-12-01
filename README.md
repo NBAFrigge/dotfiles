@@ -21,11 +21,16 @@ curl -fsSL https://dots.frigge.dev/install | sh
 
 What it does:
 
-1. Installs packages (Homebrew on macOS; pacman, apt-get or dnf on Linux). Core packages are required; kitty and fonts are optional.
+1. Installs packages (Homebrew on macOS; pacman, apt-get or dnf on Linux):
+   - core (required): git, zsh, tmux, Neovim >= 0.11 (upstream build if the distro's is older), fzf, ripgrep, fd, node/npm, a C compiler, nano
+   - extras (optional, skipped with a warning if unavailable): kitty, JetBrainsMono Nerd Font, zsh-syntax-highlighting,
+     zsh-autosuggestions, zoxide, eza, bat, dust, procs, btop, fastfetch, tree-sitter-cli, wl-clipboard/xclip
 2. Clones each tool repo into `~/.config-repos/<name>` (or pulls it if already there).
 3. Symlinks the files from each manifest. An existing file is moved to `~/.dotfiles-backup/<timestamp>/`, never deleted.
 4. Copies `*.example` templates to their real names (`.zshrc.local`, `.gitconfig.local`) only if those do not exist.
-5. Installs TPM into `~/.tmux/plugins/tpm` and switches the login shell to zsh if needed.
+5. Installs TPM and the tmux plugins (plus the tmux-fingers binary), and reloads a running tmux.
+6. Installs the Neovim plugins at the versions in `lazy-lock.json` (Mason tools install on first `nvim` start).
+7. Reloads running kitty, switches the login shell to zsh and starts zsh (`DOTFILES_NO_EXEC=1` to skip the last step).
 
 Options:
 
